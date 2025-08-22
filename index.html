@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   CityPulse - Nashik Urban Growth Tracker
+  </title>
+  <link href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels">
+  </script>
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js">
+  </script>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <div class="header-content">
+    <div class="logo">
+     <span class="logo-icon">
+      
+     </span>
+     <h1>
+      City Pulse Nashik 
+     </h1>
+    </div>
+    <nav>
+     <ul>
+      <li>
+       <a href="#map">
+        Map
+       </a>
+      </li>
+      <li>
+       <a href="#visualizations">
+        Statistics
+       </a>
+      </li>
+      <li>
+       <a href="#" id="aboutBtn">
+        About
+       </a>
+      </li>
+      <li>
+       <a href="#references">
+        References
+       </a>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </header>
+  <div class="container">
+   <section class="intro">
+    <h2>
+     Urban Growth &amp; Infrastructure Tracking
+    </h2>
+    <p>
+     Explore the dynamic changes in Nashik over the past 5 years. Discover population trends, infrastructure development, and urban expansion through interactive visualizations.
+    </p>
+   </section>
+   <section class="map-container">
+    <div id="map">
+    </div>
+    <div class="map-overlay">
+     <h3>
+      Nashik Area
+     </h3>
+     <p>
+      Click on any highlighted location to view detailed information about urban growth patterns.
+     </p>
+     <div class="search-container">
+      <input id="locationSearch" placeholder="Search locations..." type="text"/>
+      <div class="search-results" id="searchResults">
+      </div>
+     </div>
+     <div class="comparison-controls">
+      <button id="compareModeBtn">
+       Compare Locations
+      </button>
+      <div class="comparison-selection" id="selectedForComparison">
+       <h4>
+        Selected for comparison:
+       </h4>
+       <ul id="comparisonList">
+       </ul>
+       <div class="comparison-buttons">
+        <button id="runComparison">
+         Compare Selected
+        </button>
+        <button id="clearComparison">
+         Clear
+        </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="visualizations" id="visualizations">
+    <div class="chart-container">
+     <h3 class="chart-title">
+      Population Growth (2011-2025)
+     </h3>
+     <canvas id="populationChart">
+     </canvas>
+     <div class="time-controls">
+      <input id="timeSlider" max="2025" min="2011" step="1" type="range" value="2023"/>
+      <span id="currentYear">
+       2023
+      </span>
+     </div>
+    </div>
+    <div class="chart-container">
+     <h3 class="chart-title">
+      Infrastructure Development
+     </h3>
+     <canvas id="infrastructureChart">
+     </canvas>
+     <div class="time-controls">
+      <input id="timeSlider2" max="2025" min="2011" step="1" type="range" value="2023"/>
+      <span id="currentYear2">
+       2023
+      </span>
+     </div>
+    </div>
+    <div class="chart-container">
+     <h3 class="chart-title">
+      Urban Expansion
+     </h3>
+     <canvas id="urbanGrowthChart">
+     </canvas>
+     <div class="time-controls">
+      <input id="timeSlider3" max="2025" min="2011" step="1" type="range" value="2023"/>
+      <span id="currentYear3">
+       2023
+      </span>
+     </div>
+    </div>
+   </section>
+   <section class="place-details" id="placeDetails">
+    <div class="place-header">
+     <h2 id="placeName">
+      Location Name
+     </h2>
+     <button class="close-btn" id="closeDetails">
+      Close
+     </button>
+    </div>
+    <div class="place-info">
+     <div class="place-description">
+      <p id="placeDescription">
+       Description of the selected location will appear here.
+      </p>
+      <div class="place-stats">
+       <div class="stat-card">
+        <div class="stat-value" id="statPopulation">
+         0
+        </div>
+        <div class="stat-label">
+         Population
+        </div>
+       </div>
+       <div class="stat-card">
+        <div class="stat-value" id="statGrowth">
+         0%
+        </div>
+        <div class="stat-label">
+         Growth Rate
+        </div>
+       </div>
+       <div class="stat-card">
+        <div class="stat-value" id="statInfra">
+         0
+        </div>
+        <div class="stat-label">
+         Projects
+        </div>
+       </div>
+       <div class="stat-card">
+        <div class="stat-value" id="statDensity">
+         0
+        </div>
+        <div class="stat-label">
+         Density/km²
+        </div>
+       </div>
+      </div>
+     </div>
+     <div>
+      <canvas id="placeChart">
+      </canvas>
+     </div>
+    </div>
+   </section>
+   <section class="references-section" id="references">
+    <h2>
+     Data References
+    </h2>
+    <div class="references-content">
+     <h3>
+      Population Data Sources
+     </h3>
+     <ul>
+      <li>
+       2011 Census of India - Office of the Registrar General &amp; Census Commissioner
+      </li>
+      <li>
+       Nashik Municipal Corporation Population Projections 2018-2025
+      </li>
+      <li>
+       Urban Development Department, Government of Maharashtra
+      </li>
+     </ul>
+     <h3>
+      Infrastructure Data
+     </h3>
+     <ul>
+      <li>
+       Nashik Municipal Corporation Development Plan 2016-2036
+      </li>
+      <li>
+       Nashik Smart City Project Reports
+      </li>
+      <li>
+       Public Works Department, Maharashtra
+      </li>
+     </ul>
+     <h3>
+      Geospatial Data
+     </h3>
+     <ul>
+      <li>
+       OpenStreetMap contributors
+      </li>
+      <li>
+       Google Earth Engine Landsat imagery
+      </li>
+      <li>
+       Survey of India topographic maps
+      </li>
+     </ul>
+     <p class="last-updated">
+      Last updated: January 2024
+     </p>
+    </div>
+   </section>
+  </div>
+  <!-- About Modal -->
+  <div class="about-modal" id="aboutModal">
+   <div class="about-content">
+    <span class="close-about">
+     ×
+    </span>
+    <h2>
+     About CityPulse Nashik
+    </h2>
+    <div class="about-content">
+     <p>
+      CityPulse Nashik is an urban growth tracking platform designed to visualize and analyze the development patterns of Nashik city, with a focus on the Panchavati area. Our mission is to provide transparent, data-driven insights into urban expansion, infrastructure development, and population trends.
+     </p>
+     <h3>
+      Our Data Sources
+     </h3>
+     <p>
+      We aggregate information from multiple reliable sources including:
+     </p>
+     <ul>
+      <li>
+       Nashik Municipal Corporation development plans
+      </li>
+      <li>
+       Census data from 2011-2021
+      </li>
+      <li>
+       Satellite imagery analysis
+      </li>
+      <li>
+       Local government infrastructure reports
+      </li>
+     </ul>
+     <h3>
+      Methodology
+     </h3>
+     <p>
+      Our analysis combines geospatial mapping with statistical modeling to project urban growth patterns. We employ machine learning algorithms to identify trends and make projections through 2025.
+     </p>
+     <h3>
+      Disclaimer
+     </h3>
+     <p>
+      While we strive for accuracy, all data should be considered estimates. Actual values may vary based on numerous factors affecting urban development.
+     </p>
+    </div>
+   </div>
+  </div>
+  <div class="feedback-btn" id="feedbackBtn">
+   Feedback
+  </div>
+  <div class="feedback-modal" id="feedbackModal">
+   <div class="feedback-content">
+    <span class="close-modal">
+     ×
+    </span>
+    <h3>
+     Provide Feedback
+    </h3>
+    <form id="feedbackForm">
+     <div class="form-group">
+      <label for="feedbackType">
+       Feedback Type
+      </label>
+      <select id="feedbackType">
+       <option value="general">
+        General Feedback
+       </option>
+       <option value="correction">
+        Information Correction
+       </option>
+      </select>
+     </div>
+     <div class="form-group">
+      <label for="feedbackMessage">
+       Message
+      </label>
+      <textarea id="feedbackMessage" required="" rows="5"></textarea>
+     </div>
+     <div class="form-group" id="correctionDetails">
+      <label for="correctInfo">
+       What information needs correction?
+      </label>
+      <textarea id="correctInfo" rows="3"></textarea>
+      <label for="correctSource">
+       Source of correct information (optional)
+      </label>
+      <input id="correctSource" type="text"/>
+     </div>
+     <button type="submit">
+      Submit Feedback
+     </button>
+    </form>
+   </div>
+  </div>
+  <div class="comparison-panel" id="comparisonPanel">
+   <h3>
+    Location Comparison
+   </h3>
+   <div class="comparison-results" id="comparisonResults">
+    <!-- Dynamic content will be inserted here -->
+   </div>
+   <button id="closeComparison">
+    Close
+   </button>
+  </div>
+  <footer>
+   <div class="footer-content">
+    <p>
+     Sampled Data | Urban Growth and Infrastructure Tracking System
+    </p>
+    <p>
+     All the values are currently sampled values and may vary
+    </p>
+   </div>
+  </footer>
+  <script src="script.js">
+  </script>
+ </body>
+</html>
